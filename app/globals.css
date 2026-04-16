@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Custom palette */
+  --space-indigo: #2b2d42;
+  --lavender-grey: #8d99ae;
+  --platinum: #edf2f4;
+  --punch-red: #ef233c;
+  --flag-red: #d90429;
+  
+  --background: #edf2f4;
+  --foreground: #2b2d42;
+  --card: #ffffff;
+  --card-foreground: #2b2d42;
+  --popover: #ffffff;
+  --popover-foreground: #2b2d42;
+  --primary: #2b2d42;
+  --primary-foreground: #edf2f4;
+  --secondary: #8d99ae;
+  --secondary-foreground: #ffffff;
+  --muted: #edf2f4;
+  --muted-foreground: #8d99ae;
+  --accent: #ef233c;
+  --accent-foreground: #ffffff;
+  --destructive: #d90429;
+  --destructive-foreground: #ffffff;
+  --border: #8d99ae40;
+  --input: #8d99ae40;
+  --ring: #2b2d42;
+  --chart-1: #ef233c;
+  --chart-2: #d90429;
+  --chart-3: #8d99ae;
+  --chart-4: #2b2d42;
+  --chart-5: #edf2f4;
+  --radius: 0.5rem;
+  --sidebar: #2b2d42;
+  --sidebar-foreground: #edf2f4;
+  --sidebar-primary: #ef233c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #8d99ae;
+  --sidebar-accent-foreground: #2b2d42;
+  --sidebar-border: #8d99ae40;
+  --sidebar-ring: #ef233c;
+  
+  /* Risk colors */
+  --risk-critical: #8B1A1A;
+  --risk-high: #E67E22;
+  --risk-medium: #F1C40F;
+  --risk-low: #1992ca;
+  --risk-log: #7F8C8D;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #fafafa;
+  --card: #1a1a1a;
+  --card-foreground: #fafafa;
+  --popover: #1a1a1a;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #2b2d42;
+  --secondary: #3a3a3a;
+  --secondary-foreground: #fafafa;
+  --muted: #3a3a3a;
+  --muted-foreground: #a0a0a0;
+  --accent: #3a3a3a;
+  --accent-foreground: #fafafa;
+  --destructive: #d90429;
+  --destructive-foreground: #ffffff;
+  --border: #3a3a3a;
+  --input: #3a3a3a;
+  --ring: #5a5a5a;
+  --chart-1: #ef233c;
+  --chart-2: #d90429;
+  --chart-3: #8d99ae;
+  --chart-4: #2b2d42;
+  --chart-5: #edf2f4;
+  --sidebar: #2b2d42;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #ef233c;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #3a3a3a;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #3a3a3a;
+  --sidebar-ring: #5a5a5a;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Print styles for PDF generation */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .page-break {
+    page-break-after: always;
+  }
+  
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}
