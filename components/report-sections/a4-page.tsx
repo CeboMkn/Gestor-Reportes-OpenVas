@@ -38,7 +38,7 @@ export function A4Page({ children, pageNumber, totalPages, showPageNumber = true
 
       {showPageNumber && pageNumber && totalPages && company && (
         <div
-          className="absolute bottom-6 left-6 right-6 px-6 text-sm text-[var(--lavender-grey)]"
+          className="absolute bottom-5 left-4 right-4 px-6 text-sm text-[var(--lavender-grey)]"
           style={{ marginBottom: '5mm' }}
         >
           <div className="flex justify-between items-center w-full">

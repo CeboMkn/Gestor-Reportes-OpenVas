@@ -148,7 +148,7 @@ export function ReportCover({ report, company }: CoverProps) {
 
         {/* Footer */}
         <div
-          className="flex justify-between items-end pt-6 mt-6"
+          className="flex justify-between items-end pt-6 mt-6 mt-auto"
           style={{ borderTop: '1px solid #edf2f4' }}
         >
           <div>

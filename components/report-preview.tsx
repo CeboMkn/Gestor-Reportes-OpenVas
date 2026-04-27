@@ -47,7 +47,7 @@ export function ReportPreview({ report, company, observations }: ReportPreviewPr
 
   // Build pages with page numbers
   const paginatedVulnList = useMemo(() => {
-    const pageSize = 17
+    const pageSize = 18
     const pages: Vulnerability[][] = []
     for (let i = 0; i < activeVulns.length; i += pageSize) {
       pages.push(activeVulns.slice(i, i + pageSize))

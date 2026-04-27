@@ -1,8 +1,9 @@
 "use client"
 
 import { useState, useCallback } from "react"
-import { Upload, FileText, X } from "lucide-react"
+import { Upload, FileText, X, Car } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
@@ -41,7 +42,7 @@ export function UploadForm({ onDataReady }: UploadFormProps) {
         const content = e.target?.result as string
         setXmlContent(content)
         setFileName(file.name)
-        
+
         // Parse XML to extract company info
         try {
           const parsed = parseOpenVasXml(content)
@@ -104,62 +105,29 @@ export function UploadForm({ onDataReady }: UploadFormProps) {
 
   return (
     <div className="space-y-6">
-      {/* File Upload */}
+
       <Card className="border-[var(--lavender-grey)]/30">
         <CardHeader>
-          <CardTitle className="text-[var(--space-indigo)]">Archivo XML de OpenVAS</CardTitle>
-          <CardDescription>Arrastra o selecciona el archivo XML del reporte</CardDescription>
+          <CardTitle className="text-[var(--space-indigo)]">Tipo de informe</CardTitle>
+          <CardDescription>
+            Selecciona el tipo de test realizado.
+          </CardDescription>
+          <div>
+            <Select>
+              <SelectTrigger >
+                <SelectValue placeholder="Selecciona tipo de informe" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="penetration-test">
+                  Infraestructura de Red
+                </SelectItem>
+                <SelectItem value="vulnerability-assessment">
+                  Infraestructura Web
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </CardHeader>
-        <CardContent>
-          {!xmlContent ? (
-            <div
-              onDrop={handleDrop}
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-              className={`
-                border-2 border-dashed rounded-xl p-10 text-center transition-all cursor-pointer
-                ${
-                  isDragging
-                    ? "border-[var(--punch-red)] bg-[var(--punch-red)]/5"
-                    : "border-[var(--lavender-grey)]/50 hover:border-[var(--space-indigo)]"
-                }
-              `}
-            >
-              <input
-                type="file"
-                accept=".xml"
-                onChange={handleFileInput}
-                className="hidden"
-                id="file-upload"
-              />
-              <label htmlFor="file-upload" className="cursor-pointer">
-                <Upload className="w-12 h-12 mx-auto mb-4 text-[var(--lavender-grey)]" />
-                <p className="text-[var(--space-indigo)] font-medium mb-1">
-                  Arrastra tu archivo XML aquí
-                </p>
-                <p className="text-sm text-[var(--lavender-grey)]">o haz clic para seleccionar</p>
-              </label>
-            </div>
-          ) : (
-            <div className="flex items-center gap-4 p-4 bg-[var(--platinum)] rounded-lg">
-              <div className="w-12 h-12 rounded-lg bg-[var(--space-indigo)] flex items-center justify-center">
-                <FileText className="w-6 h-6 text-white" />
-              </div>
-              <div className="flex-1">
-                <p className="font-medium text-[var(--space-indigo)]">{fileName}</p>
-                <p className="text-sm text-[var(--lavender-grey)]">Archivo cargado correctamente</p>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={clearFile}
-                className="text-[var(--lavender-grey)] hover:text-[var(--punch-red)]"
-              >
-                <X className="w-5 h-5" />
-              </Button>
-            </div>
-          )}
-        </CardContent>
       </Card>
 
       {/* Company Info */}
@@ -209,8 +177,6 @@ export function UploadForm({ onDataReady }: UploadFormProps) {
           </div>
         </CardContent>
       </Card>
-
-      {/* Observations */}
       <Card className="border-[var(--lavender-grey)]/30">
         <CardHeader>
           <CardTitle className="text-[var(--space-indigo)]">Observaciones</CardTitle>
@@ -227,6 +193,62 @@ export function UploadForm({ onDataReady }: UploadFormProps) {
         </CardContent>
       </Card>
 
+      {/* File Upload */}
+      <Card className="border-[var(--lavender-grey)]/30">
+        <CardHeader>
+          <CardTitle className="text-[var(--space-indigo)]">Archivo XML de Reporte</CardTitle>
+          <CardDescription>Arrastra o selecciona el archivo XML del reporte</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {!xmlContent ? (
+            <div
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              className={`
+                border-2 border-dashed rounded-xl p-10 text-center transition-all cursor-pointer
+                ${isDragging
+                  ? "border-[var(--punch-red)] bg-[var(--punch-red)]/5"
+                  : "border-[var(--lavender-grey)]/50 hover:border-[var(--space-indigo)]"
+                }
+              `}
+            >
+              <input
+                type="file"
+                accept=".xml"
+                onChange={handleFileInput}
+                className="hidden"
+                id="file-upload"
+              />
+              <label htmlFor="file-upload" className="cursor-pointer">
+                <Upload className="w-12 h-12 mx-auto mb-4 text-[var(--lavender-grey)]" />
+                <p className="text-[var(--space-indigo)] font-medium mb-1">
+                  Arrastra tu archivo XML aquí
+                </p>
+                <p className="text-sm text-[var(--lavender-grey)]">o haz clic para seleccionar</p>
+              </label>
+            </div>
+          ) : (
+            <div className="flex items-center gap-4 p-4 bg-[var(--platinum)] rounded-lg">
+              <div className="w-12 h-12 rounded-lg bg-[var(--space-indigo)] flex items-center justify-center">
+                <FileText className="w-6 h-6 text-white" />
+              </div>
+              <div className="flex-1">
+                <p className="font-medium text-[var(--space-indigo)]">{fileName}</p>
+                <p className="text-sm text-[var(--lavender-grey)]">Archivo cargado correctamente</p>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={clearFile}
+                className="text-[var(--lavender-grey)] hover:text-[var(--punch-red)]"
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
       {/* Submit Button */}
       <Button
         onClick={handleSubmit}

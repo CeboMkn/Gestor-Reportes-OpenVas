@@ -62,7 +62,7 @@ export function ReportVulnList({
             <th className="py-2 px-2 text-center text-xs font-semibold text-[var(--space-indigo)] uppercase tracking-wider w-20">
               Puerto
             </th>
-            <th className="py-2 px-2 text-center text-xs font-semibold text-[var(--space-indigo)] uppercase tracking-wider w-16">
+            <th className="py-2 px-2 text-center text-sm font-semibold text-[var(--space-indigo)] uppercase tracking-wider w-16">
               Riesgo
             </th>
             <th className="py-2 px-2 text-center text-xs font-semibold text-[var(--space-indigo)] uppercase tracking-wider w-14">

@@ -36,11 +36,11 @@ export function ReportVulnDetail({
         </div>
       )} */}
       <div className="mb-6">
-          <h2 className="text-2xl font-bold text-[var(--space-indigo)] mb-1">
-            Detalle de <span className="text-[var(--punch-red)]">Hallazgos</span>
-          </h2>
-          <div className="w-16 h-1 bg-[var(--punch-red)] rounded" />
-        </div>
+        <h2 className="text-2xl font-bold text-[var(--space-indigo)] mb-1">
+          Detalle de <span className="text-[var(--punch-red)]">Hallazgos</span>
+        </h2>
+        <div className="w-16 h-1 bg-[var(--punch-red)] rounded" />
+      </div>
 
       <div className="space-y-4 flex-1">
         {vulnerabilities.map((vuln, index) => {
@@ -107,7 +107,7 @@ export function ReportVulnDetail({
                     <div className="w-0.5 h-3 bg-[var(--punch-red)] rounded" />
                     Descripción
                   </h4>
-                  <p className="text-[11px] text-[var(--space-indigo)] leading-relaxed">
+                  <p className="text-[11px] text-[var(--space-indigo)] leading-relaxed line-clamp-10">
                     {vuln.description || (
                       <span className="italic text-[var(--lavender-grey)]">
                         Sin descripción disponible.
@@ -116,10 +116,11 @@ export function ReportVulnDetail({
                   </p>
                   {vuln.impact && (
                     <div className="mt-2">
-                      <h5 className="text-[10px] font-semibold text-[var(--lavender-grey)] uppercase tracking-wider mb-1">
+                      <h4 className="flex items-center gap-1 text-xs font-semibold text-[var(--space-indigo)] mb-2">
+                        <div className="w-0.5 h-3 bg-[var(--punch-red)] rounded" />
                         Impacto
-                      </h5>
-                      <p className="text-[11px] text-[var(--space-indigo)] leading-relaxed ">
+                      </h4>
+                      <p className="text-[11px] text-[var(--space-indigo)] leading-relaxed">
                         {vuln.impact}
                       </p>
                     </div>
@@ -130,7 +131,7 @@ export function ReportVulnDetail({
                     <Wrench className="w-3 h-3 text-[var(--punch-red)]" />
                     Solución
                   </h4>
-                  <p className="text-[11px] text-[var(--space-indigo)] leading-relaxed line-clamp-6">
+                  <p className="text-[11px] text-[var(--space-indigo)] leading-relaxed ">
                     {vuln.solution || (
                       <span className="italic text-[var(--lavender-grey)]">
                         Consultar documentación del fabricante.

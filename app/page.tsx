@@ -261,7 +261,7 @@ export default function Home() {
                 Genera tu informe de vulnerabilidades
               </h2>
               <p className="text-[var(--lavender-grey)]">
-                Sube el archivo XML de OpenVAS y personaliza los datos del informe
+                Sube el archivo XML y personaliza los datos del informe
               </p>
             </div>
             <UploadForm onDataReady={handleDataReady} />
